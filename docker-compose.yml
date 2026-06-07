@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserverdockerpj
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Str0ng@123"
+    ports:
+      - "1433:1433"
+    networks:
+      - api_network
+
+  backend:
+    image: bassantadel71/backdockerproject:latest
+    container_name: backenddockerpj
+    depends_on:
+      - sqlserver
+    ports:
+      - "5000:8080"
+    networks:
+      - api_network
+      - ui_network
+
+  frontend:
+    image: bassantadel71/frontend-image:latest
+    container_name: frontenddockerpj
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    networks:
+      - ui_network
+
+networks:
+  api_network:
+  ui_network:
